@@ -10,6 +10,8 @@ const savedTheme = localStorage.getItem("portfolio-theme") || "light";
 document.documentElement.setAttribute("data-theme", savedTheme);
 
 function updateThemeButton() {
+    if (!themeButton) return;
+
     const currentTheme =
         document.documentElement.getAttribute("data-theme");
 
@@ -19,20 +21,22 @@ function updateThemeButton() {
 
 updateThemeButton();
 
-themeButton.addEventListener("click", () => {
+if (themeButton) {
+    themeButton.addEventListener("click", () => {
 
-    const currentTheme =
-        document.documentElement.getAttribute("data-theme");
+        const currentTheme =
+            document.documentElement.getAttribute("data-theme");
 
-    const newTheme =
-        currentTheme === "dark" ? "light" : "dark";
+        const newTheme =
+            currentTheme === "dark" ? "light" : "dark";
 
-    document.documentElement.setAttribute("data-theme", newTheme);
+        document.documentElement.setAttribute("data-theme", newTheme);
 
-    localStorage.setItem("portfolio-theme", newTheme);
+        localStorage.setItem("portfolio-theme", newTheme);
 
-    updateThemeButton();
-});
+        updateThemeButton();
+    });
+}
 
 
 // ==========================
@@ -42,14 +46,17 @@ themeButton.addEventListener("click", () => {
 const menuButton = document.getElementById("menu-toggle");
 const navLinks = document.getElementById("nav-links");
 
-menuButton.addEventListener("click", () => {
+if (menuButton && navLinks) {
 
-    const isOpen = navLinks.classList.toggle("open");
+    menuButton.addEventListener("click", () => {
 
-    menuButton.setAttribute("aria-expanded", isOpen);
+        const isOpen = navLinks.classList.toggle("open");
 
-    menuButton.textContent = isOpen ? "✕" : "☰";
-});
+        menuButton.setAttribute("aria-expanded", isOpen);
+
+        menuButton.textContent = isOpen ? "✕" : "☰";
+    });
+}
 
 
 // ==========================
@@ -68,8 +75,10 @@ if (contactForm) {
 
         const status = document.getElementById("form-status");
 
-        status.textContent =
-            `Thank you, ${name}! Your form is ready.`;
+        if (status) {
+            status.textContent =
+                `Thank you, ${name}! Your form is ready.`;
+        }
 
         contactForm.reset();
     });
